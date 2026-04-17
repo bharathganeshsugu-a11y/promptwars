@@ -1,0 +1,54 @@
+# Google Cloud Run Configuration File
+# Deploy with: gcloud run deploy assembler --source . --region asia-south1
+
+# Service name
+serviceId: assembler
+
+# Deployment location (Bengaluru/Asia-South1 for optimal Gemini latency)
+region: asia-south1
+
+# Container settings
+container:
+  # Memory allocation (2GB for agent processing)
+  memory: 2Gi
+  
+  # CPU allocation (2 CPUs for parallel agent execution)
+  cpu: 2
+  
+  # Environment variables
+  environment:
+    - name: NODE_ENV
+      value: production
+    - name: NEXT_TELEMETRY_DISABLED
+      value: "1"
+
+# Execution settings
+timeout: 3600  # 1 hour for recursive optimization
+concurrency: 80  # Concurrent requests per instance
+maxInstances: 100  # Auto-scaling limit
+
+# Traffic settings
+traffic:
+  - percent: 100
+    type: TRAFFIC_TARGET_ALLOCATION_TYPE_LATEST
+
+# Networking
+ingress: INGRESS_TRAFFIC_ALL  # All traffic allowed
+
+# Authentication
+authentication: ALLOW_UNAUTHENTICATED
+
+# Labels for organization
+labels:
+  app: assembler
+  team: ai-agents
+  environment: production
+
+# Annotations for metadata
+annotations:
+  run.googleapis.com/client-name: gcloud
+  run.googleapis.com/ingress-status: all
+
+# VPC (optional, for private Cloud SQL)
+# vpcConnector: projects/PROJECT_ID/locations/asia-south1/connectors/CONNECTOR_NAME
+# vpcEgress: private-ranges-only
